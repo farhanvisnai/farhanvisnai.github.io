@@ -3,153 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farhan | AI & Computer Science Researcher</title>
+  <title>Farhan Ahmad | Computer Vision & AI Researcher</title>
   <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.25);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.18), transparent 45%);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+<body class="bg-slate-950 text-slate-100 antialiased relative overflow-x-hidden">
+
+  <!-- Interactive Computer Vision Neural Mesh Background -->
+  <canvas id="vision-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+  <div class="fixed inset-0 hero-glow pointer-events-none z-0"></div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="text-lg font-bold tracking-tight text-sky-400">Farhan.dev</a>
-      <nav class="space-x-6 text-sm text-slate-300">
-        <a href="#about" class="hover:text-sky-400">About</a>
-        <a href="#experience" class="hover:text-sky-400">Experience</a>
-        <a href="#publications" class="hover:text-sky-400">Publications</a>
-        <a href="#projects" class="hover:text-sky-400">Projects</a>
-        <a href="#skills" class="hover:text-sky-400">Skills</a>
+      <a href="#" class="text-lg font-bold tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+        <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent font-mono">farhanvisnai</span>
+      </a>
+      <nav class="hidden sm:flex space-x-6 text-sm text-slate-300">
+        <a href="#about" class="hover:text-sky-400 transition">About</a>
+        <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
+        <a href="#publications" class="hover:text-sky-400 transition">Publications</a>
+        <a href="#projects" class="hover:text-sky-400 transition">Code &amp; Labs</a>
+        <a href="#skills" class="hover:text-sky-400 transition">Stack</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section id="about" class="max-w-5xl mx-auto px-6 py-20">
-    <div class="inline-block px-3 py-1 mb-4 text-xs font-medium rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-      B.Tech CSE (9.33 CGPA • Class Rank 2) • Prospective 2027 MSc Researcher
-    </div>
-    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
-      Computer Science &amp; AI Researcher
-    </h1>
-    <p class="text-lg text-slate-300 max-w-3xl leading-relaxed mb-8">
-      Computer Science &amp; Engineering graduate specializing in <span class="text-white font-medium">Artificial Intelligence, Deep Learning, Computer Vision, and Large-Scale Log Analytics</span>. Former Project Trainee at <span class="text-sky-400 font-medium">ISRO</span> with 6 research papers (4 published/accepted, 2 under review).
-    </p>
-    <div class="flex flex-wrap gap-4 text-sm font-medium">
-      <a href="mailto:your.email@example.com" class="px-5 py-2.5 rounded-lg bg-sky-500 text-slate-950 hover:bg-sky-400 transition">Contact Me</a>
-      <a href="https://github.com/farhan847115" target="_blank" class="px-5 py-2.5 rounded-lg border border-slate-700 hover:border-sky-400 transition">GitHub</a>
-      <a href="#publications" class="px-5 py-2.5 rounded-lg border border-slate-700 hover:border-sky-400 transition">Read Publications</a>
+  <section id="about" class="relative z-10 max-w-5xl mx-auto px-6 pt-20 pb-16">
+    <div class="grid lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-mono rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">
+          <span>B.Tech CSE • 9.33 CGPA (Rank 2) • 2027 MSc Applicant</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-5 leading-tight">
+          Farhan Ahmad
+          <span class="block text-2xl sm:text-3xl font-bold mt-2 bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+            Computer Vision &amp; AI Researcher
+          </span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+          Specializing in <span class="text-white font-semibold">Medical Image Analysis, Deep Learning, Computer Vision, and Large-Scale Anomaly Detection</span>. Former Project Trainee at <span class="text-sky-400 font-semibold">ISRO</span> with <span class="text-white font-semibold">6 research papers</span> (4 published/accepted, 2 under review).
+        </p>
+        <div class="flex flex-wrap gap-3 text-sm font-medium">
+          <a href="mailto:your.email@example.com" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold hover:opacity-90 transition shadow-lg shadow-sky-500/20">
+            Email Me
+          </a>
+          <a href="https://github.com" target="_blank" class="px-5 py-2.5 rounded-lg glass-card text-slate-200 hover:text-white">
+            GitHub (@farhanvisnai)
+          </a>
+          <a href="cv.pdf" target="_blank" class="px-5 py-2.5 rounded-lg glass-card text-sky-400 hover:text-sky-300 font-mono text-xs flex items-center">
+            Download CV.pdf
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal / Code Card -->
+      <div class="lg:col-span-2 glass-card rounded-xl overflow-hidden shadow-2xl">
+        <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+          <span class="ml-2 text-xs font-mono text-slate-400">researcher_profile.py</span>
+        </div>
+        <pre class="p-4 text-xs leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-indigo-400">class</span> <span class="text-sky-400">Researcher</span>:
+    name = <span class="text-emerald-400">"Farhan Ahmad"</span>
+    degree = <span class="text-emerald-400">"B.Tech CSE (9.33 CGPA)"</span>
+    rank = <span class="text-amber-400">2</span>
+    labs = [<span class="text-emerald-400">"ISRO"</span>, <span class="text-emerald-400">"Optum (UHG)"</span>]
+    focus = [
+        <span class="text-emerald-400">"Computer Vision"</span>,
+        <span class="text-emerald-400">"Medical AI"</span>,
+        <span class="text-emerald-400">"Anomaly Detection"</span>
+    ]
+    papers = {<span class="text-emerald-400">"published"</span>: <span class="text-amber-400">4</span>, <span class="text-emerald-400">"review"</span>: <span class="text-amber-400">2</span>}</code></pre>
+      </div>
     </div>
   </section>
 
   <!-- Experience -->
-  <section id="experience" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800">
-    <h2 class="text-2xl font-bold text-white mb-8">Research &amp; Industry Experience</h2>
-    <div class="space-y-6">
-      <div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-2">
-          <h3 class="text-lg font-semibold text-sky-400">Project Trainee — Indian Space Research Organisation (ISRO)</h3>
-          <span class="text-xs text-slate-400">Log Analytics &amp; Anomaly Detection</span>
-        </div>
+  <section id="experience" class="relative z-10 max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/80">
+    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+      <span class="text-sky-400 font-mono text-lg">01.</span> Research &amp; Engineering Experience
+    </h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card p-6 rounded-xl">
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Space &amp; Telemetry Systems</span>
+        <h3 class="text-lg font-bold text-white mt-1">Project Trainee — ISRO</h3>
+        <p class="text-xs text-slate-400 mb-3">Indian Space Research Organisation</p>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Designed automated telemetry and system log analytics pipelines using Elasticsearch, Logstash, Kibana (ELK), and machine learning models to detect operational anomalies in high-throughput mission logs.
+          Built high-throughput log analytics and automated anomaly detection pipelines using Elasticsearch, Logstash, Kibana (ELK), and machine learning models to identify operational faults in real time.
         </p>
       </div>
 
-      <div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-2">
-          <h3 class="text-lg font-semibold text-sky-400">Junior Software Engineer — Optum (UnitedHealth Group)</h3>
-          <span class="text-xs text-slate-400">Healthcare Systems &amp; AI Engineering</span>
-        </div>
+      <div class="glass-card p-6 rounded-xl">
+        <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Enterprise Healthcare AI</span>
+        <h3 class="text-lg font-bold text-white mt-1">Junior Software Engineer — Optum</h3>
+        <p class="text-xs text-slate-400 mb-3">UnitedHealth Group (UHG)</p>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Engineered scalable backend services and intelligent data workflows supporting healthcare analytics and enterprise production systems.
+          Engineered resilient backend architectures and intelligent data workflows powering large-scale healthcare analytics and clinical decision pipelines.
         </p>
       </div>
     </div>
   </section>
 
   <!-- Publications -->
-  <section id="publications" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800">
-    <h2 class="text-2xl font-bold text-white mb-2">Research Publications (6 Papers)</h2>
-    <p class="text-sm text-slate-400 mb-8">4 Published / Accepted • 2 Under Review — Replace placeholders below with your exact titles and DOI links.</p>
+  <section id="publications" class="relative z-10 max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/80">
+    <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+      <span class="text-sky-400 font-mono text-lg">02.</span> Research Publications (6 Papers)
+    </h2>
+    <p class="text-sm text-slate-400 mb-8">4 Published / Accepted &bull; 2 Under Peer Review</p>
     <div class="space-y-4">
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Published / Accepted</span>
-        <h3 class="text-base font-semibold text-white mt-1">1. Deep Learning-Based Medical Image Classification &amp; Diagnostic Analysis</h3>
-        <p class="text-xs text-slate-400 mt-1">Authors • Conference / Journal Name, Year • <a href="#" class="text-sky-400 underline">DOI / PDF Link</a></p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Published / Accepted</span>
-        <h3 class="text-base font-semibold text-white mt-1">2. [Your Second Published Paper Title]</h3>
-        <p class="text-xs text-slate-400 mt-1">Authors • Conference / Journal Name, Year • <a href="#" class="text-sky-400 underline">DOI / PDF Link</a></p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Published / Accepted</span>
-        <h3 class="text-base font-semibold text-white mt-1">3. [Your Third Published Paper Title]</h3>
-        <p class="text-xs text-slate-400 mt-1">Authors • Conference / Journal Name, Year • <a href="#" class="text-sky-400 underline">DOI / PDF Link</a></p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Published / Accepted</span>
-        <h3 class="text-base font-semibold text-white mt-1">4. [Your Fourth Published Paper Title]</h3>
-        <p class="text-xs text-slate-400 mt-1">Authors • Conference / Journal Name, Year • <a href="#" class="text-sky-400 underline">DOI / PDF Link</a></p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Under Review</span>
-        <h3 class="text-base font-semibold text-white mt-1">5–6. [Your Two Manuscripts Under Peer Review]</h3>
-        <p class="text-xs text-slate-400 mt-1">Computer Vision, Anomaly Detection &amp; Applied AI</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Projects -->
-  <section id="projects" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800">
-    <h2 class="text-2xl font-bold text-white mb-8">Selected AI &amp; Systems Projects</h2>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <h3 class="text-lg font-semibold text-white mb-2">Deep Learning Medical Image Classification</h3>
-        <p class="text-sm text-slate-300 mb-4">
-          Achieved 93% classification accuracy on medical diagnostic imagery using transfer learning, PyTorch/TensorFlow, and custom feature extraction pipelines.
-        </p>
-        <div class="flex flex-wrap gap-2 text-xs text-sky-400">
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">PyTorch</span>
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">Computer Vision</span>
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">Transfer Learning</span>
+      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
+          <h3 class="text-base font-semibold text-white mt-2">1. Deep Learning-Based Medical Image Classification &amp; Diagnostic Analysis</h3>
+          <p class="text-xs text-slate-400 mt-1">Computer Vision &bull; Medical Imaging &bull; Transfer Learning</p>
         </div>
+        <a href="#" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded border border-sky-500/30 text-sky-400 hover:bg-sky-500/10">DOI / PDF &rarr;</a>
       </div>
 
-      <div class="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <h3 class="text-lg font-semibold text-white mb-2">Real-Time Log Anomaly Detection &amp; RAG Search</h3>
-        <p class="text-sm text-slate-300 mb-4">
-          Built automated anomaly alerting and vector retrieval workflows combining ELK Stack, FAISS similarity search, and LLM integration.
-        </p>
-        <div class="flex flex-wrap gap-2 text-xs text-sky-400">
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">ELK Stack</span>
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">FAISS</span>
-          <span class="px-2.5 py-1 rounded bg-sky-500/10">LLM Integration</span>
+      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
+          <h3 class="text-base font-semibold text-white mt-2">2. [Insert Second Published Paper Title]</h3>
+          <p class="text-xs text-slate-400 mt-1">Conference / Journal Name &bull; Year</p>
         </div>
+        <a href="#" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded border border-sky-500/30 text-sky-400 hover:bg-sky-500/10">DOI / PDF &rarr;</a>
       </div>
-    </div>
-  </section>
 
-  <!-- Technical Skills -->
-  <section id="skills" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800">
-    <h2 class="text-2xl font-bold text-white mb-6">Technical Stack</h2>
-    <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-300">
-      <div class="p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-        <span class="font-semibold text-white block mb-1">AI, Deep Learning &amp; Vision:</span>
-        PyTorch, TensorFlow, Scikit-learn, Transfer Learning, Computer Vision, Medical Image Classification, FAISS, LLM Integration
-      </div>
-      <div class="p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-        <span class="font-semibold text-white block mb-1">Data Science &amp; Analytics:</span>
-        NumPy, Pandas, SciPy, Statistical Modeling, Hypothesis Testing, Feature Engineering, Elasticsearch, Logstash, Kibana, ElastAlert
-      </div>
-      <div class="p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-        <span class="font-semibold text-white block mb-1">Languages:</span>
-        Python, C++, C, Java, JavaScript, TypeScript, PHP, MySQL
-      </div>
-      <div class="p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-        <span class="font-semibold text-white block mb-1">Backend, Databases &amp; DevOps:</span>
-        FastAPI, Django, Flask, Node.js, Express.js, PostgreSQL, MongoDB, Docker, Git, GitHub
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
+      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
+          <h3 class="text-base font-semibold text-white mt-2">3. [Insert Third Published Paper Title]</h3>
