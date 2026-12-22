@@ -1,161 +1,358 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farhan Ahmad | Computer Vision & AI Researcher</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="theme-color" content="#f2f4ee" />
+  <meta name="description" content="Farhan Ahmad is a computer engineer and AI researcher focused on computer vision, medical imaging, deep learning, and anomaly detection." />
+  <title>Farhan Ahmad | Computer Engineer &amp; AI Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    :root {
+      color-scheme: light;
+      --paper: #f2f4ee;
+      --ink: #171a18;
+      --muted: #656b63;
+      --line: #d7dbd1;
+      --lime: #d4f45a;
+      --blue: #3659d9;
+      --mono: "DM Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
     }
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.25);
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
-    .hero-glow {
-      background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
-                  radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.18), transparent 45%);
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+
+    .site-header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 15px; font-weight: 700; }
+    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; background: var(--lime); border: 1px solid var(--ink); font-family: var(--mono); font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: color 160ms ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+    .nav-links .nav-github { color: var(--ink); }
+
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 60px; padding-block: 74px 84px; }
+    .hero-copy { position: relative; z-index: 1; animation: rise-in 650ms both; }
+    .eyebrow, .section-kicker { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 11px var(--mono); text-transform: uppercase; }
+    .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); content: ""; }
+    h1 { max-width: 650px; margin: 27px 0 0; font-size: clamp(58px, 7.7vw, 94px); line-height: .96; font-weight: 600; }
+    h1 span { display: block; color: var(--blue); }
+    .hero-title { margin: 23px 0 0; font-size: clamp(19px, 2vw, 25px); line-height: 1.3; font-weight: 500; }
+    .hero-description { max-width: 510px; margin: 14px 0 0; color: #555c54; font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 18px; border: 1px solid var(--ink); background: transparent; font: 600 13px var(--sans); text-decoration: none; transition: background 160ms ease, color 160ms ease, transform 160ms ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--ink); color: white; }
+    .button-primary:hover { background: var(--blue); border-color: var(--blue); }
+    .button-secondary:hover { background: var(--lime); }
+    .button-arrow { font-size: 18px; line-height: 1; }
+
+    .hero-visual { position: relative; min-width: 0; aspect-ratio: 1 / 1.08; background: #dce1d7; animation: rise-in 750ms 100ms both; }
+    .hero-visual img { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(.8) contrast(1.05); }
+    .visual-wash { position: absolute; inset: 0; background: linear-gradient(155deg, rgba(20, 27, 24, .12), transparent 44%, rgba(12, 17, 15, .55)); pointer-events: none; }
+    .visual-index, .visual-label, .visual-readout { position: absolute; z-index: 1; font: 10px var(--mono); text-transform: uppercase; }
+    .visual-index { top: 20px; left: 20px; padding: 9px 11px; background: var(--lime); color: var(--ink); }
+    .visual-label { top: 20px; right: 20px; color: white; }
+    .scan-frame { position: absolute; top: 26%; left: 20%; width: 60%; height: 40%; border: 1px solid rgba(212, 244, 90, .82); box-shadow: 0 0 0 999px rgba(13, 19, 17, .08); }
+    .scan-frame::before, .scan-frame::after { position: absolute; width: 8px; height: 8px; border: 1px solid var(--lime); background: var(--lime); content: ""; }
+    .scan-frame::before { top: -4px; left: -4px; }
+    .scan-frame::after { right: -4px; bottom: -4px; }
+    .scan-line { position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--lime); box-shadow: 0 0 14px 2px rgba(212, 244, 90, .6); animation: scan 4s ease-in-out infinite alternate; }
+    .visual-readout { right: 20px; bottom: 20px; color: white; line-height: 1.8; text-align: right; }
+    .visual-readout strong { color: var(--lime); font-weight: 500; }
+    .visual-side-note { position: absolute; right: -30px; bottom: 35%; color: var(--muted); font: 9px var(--mono); writing-mode: vertical-rl; }
+
+    .facts { border-block: 1px solid var(--line); }
+    .facts-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { min-height: 112px; display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { padding-right: 0; border-right: 0; }
+    .fact-value { font-size: 31px; font-weight: 600; line-height: 1; }
+    .fact-label { max-width: 105px; color: var(--muted); font: 10px/1.5 var(--mono); text-transform: uppercase; }
+
+    .section { padding-block: 105px; border-bottom: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; margin-bottom: 50px; }
+    .section-kicker { padding-top: 11px; }
+    .section-kicker span { color: var(--blue); }
+    h2 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; font-weight: 600; }
+    .section-intro { max-width: 670px; margin: 17px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .focus-item { min-height: 145px; padding: 22px 24px 20px 0; border-bottom: 1px solid var(--line); }
+    .focus-item + .focus-item { padding-left: 24px; border-left: 1px solid var(--line); }
+    .focus-number { color: var(--blue); font: 11px var(--mono); }
+    .focus-item h3 { margin: 19px 0 0; font-size: 19px; font-weight: 600; }
+    .focus-item p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .experience-list { border-top: 1px solid var(--ink); }
+    .experience-row { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .experience-type { color: var(--blue); font: 11px/1.6 var(--mono); text-transform: uppercase; }
+    .experience-main h3 { margin: 0; font-size: 21px; font-weight: 600; }
+    .experience-main .organization { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .experience-main .detail { max-width: 700px; margin: 14px 0 0; color: #555c54; font-size: 14px; line-height: 1.7; }
+
+    .research-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .research-list { display: grid; gap: 24px; }
+    .research-entry + .research-entry { padding-top: 24px; border-top: 1px solid var(--line); }
+    .research-title { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; }
+    .research-meta { margin: 13px 0 0; color: var(--muted); font: 11px/1.7 var(--mono); }
+    .research-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 9px 11px; background: var(--lime); font: 10px var(--mono); text-transform: uppercase; }
+    .research-status::before { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); content: ""; }
+    .research-link { display: block; width: fit-content; margin-top: 14px; color: var(--blue); font: 11px var(--mono); text-underline-offset: 4px; }
+    .research-count { padding: 25px; background: var(--ink); color: white; }
+    .research-count p { margin: 0; color: #b6bdb3; font: 11px var(--mono); text-transform: uppercase; }
+    .research-count strong { display: block; margin-top: 8px; color: var(--lime); font-size: 38px; font-weight: 500; }
+    .research-count span { display: block; margin-top: 5px; color: #d4d8d1; font-size: 13px; }
+
+    .site-footer { padding-block: 30px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: 12px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-inner a { font: 11px var(--mono); text-decoration-color: var(--blue); text-underline-offset: 4px; }
+
+    @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scan { from { top: 0; } to { top: calc(100% - 1px); } }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 38px; padding-block: 60px 48px; }
+      h1 { font-size: clamp(58px, 13vw, 82px); }
+      .hero-visual { width: calc(100% - 15px); max-height: 510px; aspect-ratio: 1.15 / 1; }
+      .visual-side-note { right: -19px; }
+      .facts-inner { grid-template-columns: repeat(2, 1fr); }
+      .fact { min-height: 88px; padding: 15px 10px; border-bottom: 1px solid var(--line); }
+      .fact:first-child { padding-left: 0; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(3) { padding-left: 0; border-bottom: 0; }
+      .fact:nth-child(4) { border-bottom: 0; }
+      .fact-value { font-size: 27px; }
+      .section { padding-block: 72px; }
+      .section-heading, .experience-row { grid-template-columns: 1fr; gap: 18px; }
+      .section-heading { margin-bottom: 34px; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .focus-item, .focus-item + .focus-item { min-height: 0; padding: 20px 0; border-left: 0; }
+      .focus-item h3 { margin-top: 12px; }
+      .research-content { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav-links { gap: 12px; }
+      .brand { font-size: 13px; }
+      .hero-actions { align-items: stretch; }
+      .button { flex: 1 1 100%; }
+      .fact { gap: 9px; }
+      .fact-value { font-size: 24px; }
+      .fact-label { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased relative overflow-x-hidden">
-
-  <!-- Interactive Computer Vision Neural Mesh Background -->
-  <canvas id="vision-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
-  <div class="fixed inset-0 hero-glow pointer-events-none z-0"></div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="text-lg font-bold tracking-tight flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
-        <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent font-mono">farhanvisnai</span>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" id="home-link" href="#home" aria-label="Farhan Ahmad, home">
+        <span class="brand-mark">FA</span>
+        <span id="brand-name">Farhan Ahmad</span>
       </a>
-      <nav class="hidden sm:flex space-x-6 text-sm text-slate-300">
-        <a href="#about" class="hover:text-sky-400 transition">About</a>
-        <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
-        <a href="#publications" class="hover:text-sky-400 transition">Publications</a>
-        <a href="#projects" class="hover:text-sky-400 transition">Code &amp; Labs</a>
-        <a href="#skills" class="hover:text-sky-400 transition">Stack</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a data-linkedin href="https://www.linkedin.com/in/farhan121/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="nav-github" data-github href="https://github.com/farhanvisnai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="about" class="relative z-10 max-w-5xl mx-auto px-6 pt-20 pb-16">
-    <div class="grid lg:grid-cols-5 gap-10 items-center">
-      <div class="lg:col-span-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-mono rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">
-          <span>B.Tech CSE • 9.33 CGPA (Rank 2) • 2027 MSc Applicant</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-5 leading-tight">
-          Farhan Ahmad
-          <span class="block text-2xl sm:text-3xl font-bold mt-2 bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
-            Computer Vision &amp; AI Researcher
-          </span>
-        </h1>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-          Specializing in <span class="text-white font-semibold">Medical Image Analysis, Deep Learning, Computer Vision, and Large-Scale Anomaly Detection</span>. Former Project Trainee at <span class="text-sky-400 font-semibold">ISRO</span> with <span class="text-white font-semibold">6 research papers</span> (4 published/accepted, 2 under review).
-        </p>
-        <div class="flex flex-wrap gap-3 text-sm font-medium">
-          <a href="mailto:your.email@example.com" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold hover:opacity-90 transition shadow-lg shadow-sky-500/20">
-            Email Me
-          </a>
-          <a href="https://github.com" target="_blank" class="px-5 py-2.5 rounded-lg glass-card text-slate-200 hover:text-white">
-            GitHub (@farhanvisnai)
-          </a>
-          <a href="cv.pdf" target="_blank" class="px-5 py-2.5 rounded-lg glass-card text-sky-400 hover:text-sky-300 font-mono text-xs flex items-center">
-            Download CV.pdf
-          </a>
+  <main>
+    <section class="wrap hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow" id="profile-role">Computer Engineer &amp; AI Researcher</div>
+        <h1 id="hero-title"><span id="name-first">Farhan</span> <span id="name-last">Ahmad.</span></h1>
+        <p class="hero-title" id="profile-tagline">Building intelligence that can see.</p>
+        <p class="hero-description" id="profile-bio">Computer engineer and AI researcher exploring computer vision, medical imaging, deep learning, and large-scale anomaly detection.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#research">Explore my research <span class="button-arrow" aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" data-github href="https://github.com/farhanvisnai" target="_blank" rel="noopener noreferrer">Visit GitHub <span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" data-linkedin href="https://www.linkedin.com/in/farhan121/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="button-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <!-- Interactive Terminal / Code Card -->
-      <div class="lg:col-span-2 glass-card rounded-xl overflow-hidden shadow-2xl">
-        <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-          <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-          <span class="ml-2 text-xs font-mono text-slate-400">researcher_profile.py</span>
-        </div>
-        <pre class="p-4 text-xs leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-indigo-400">class</span> <span class="text-sky-400">Researcher</span>:
-    name = <span class="text-emerald-400">"Farhan Ahmad"</span>
-    degree = <span class="text-emerald-400">"B.Tech CSE (9.33 CGPA)"</span>
-    rank = <span class="text-amber-400">2</span>
-    labs = [<span class="text-emerald-400">"ISRO"</span>, <span class="text-emerald-400">"Optum (UHG)"</span>]
-    focus = [
-        <span class="text-emerald-400">"Computer Vision"</span>,
-        <span class="text-emerald-400">"Medical AI"</span>,
-        <span class="text-emerald-400">"Anomaly Detection"</span>
-    ]
-    papers = {<span class="text-emerald-400">"published"</span>: <span class="text-amber-400">4</span>, <span class="text-emerald-400">"review"</span>: <span class="text-amber-400">2</span>}</code></pre>
+      <div class="hero-visual" role="img" aria-label="Close-up photograph of a computer circuit board, with a computer-vision scanning overlay">
+        <img id="hero-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Detailed computer circuit board" fetchpriority="high" />
+        <div class="visual-wash" aria-hidden="true"></div>
+        <span class="visual-index">Vision system / 01</span>
+        <span class="visual-label">Signal detected</span>
+        <div class="scan-frame" aria-hidden="true"><span class="scan-line"></span></div>
+        <div class="visual-readout">FIELD: <strong>COMPUTER VISION</strong><br />STATUS: <strong>RESEARCHING</strong></div>
+        <span class="visual-side-note" aria-hidden="true">Perception · learning · discovery</span>
       </div>
+    </section>
+
+    <section class="facts" aria-label="Highlights">
+      <div class="wrap facts-inner">
+        <div class="fact"><span class="fact-value" id="profile-cgpa">9.33</span><span class="fact-label" id="profile-education">B.Tech CSE · CGPA</span></div>
+        <div class="fact"><span class="fact-value" id="profile-rank">#02</span><span class="fact-label">Class rank</span></div>
+        <div class="fact"><span class="fact-value" id="profile-paper-total">06</span><span class="fact-label">Research papers</span></div>
+        <div class="fact"><span class="fact-value" id="profile-experience-total">02</span><span class="fact-label">Research &amp; industry teams</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <div class="section-heading">
+        <div class="section-kicker"><span>01</span> / Areas of focus</div>
+        <div>
+          <h2>Curiosity, trained to see.</h2>
+          <p class="section-intro">I work at the intersection of computer engineering and applied AI, with a particular interest in visual intelligence and real-world systems.</p>
+        </div>
+      </div>
+      <div class="focus-grid" id="focus-list"></div>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="section-heading">
+        <div class="section-kicker"><span>02</span> / Experience</div>
+        <div>
+          <h2>Research meets the real world.</h2>
+          <p class="section-intro">Work across space systems and healthcare, where dependable engineering and useful intelligence matter.</p>
+        </div>
+      </div>
+      <div class="experience-list" id="experience-list"></div>
+    </section>
+
+    <section class="wrap section" id="research">
+      <div class="section-heading">
+        <div class="section-kicker"><span>03</span> / Research</div>
+        <div>
+          <h2>Questions worth investigating.</h2>
+          <p class="section-intro">Research in deep learning, image-based analysis, and practical AI systems.</p>
+        </div>
+      </div>
+      <div class="research-content">
+        <div class="research-list" id="research-list"></div>
+        <aside class="research-count" aria-label="Research publication status">
+          <p>Research output</p>
+          <strong id="research-total">06 papers</strong>
+          <span id="research-status-summary">4 published or accepted · 2 under review</span>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p id="footer-name">Farhan Ahmad · Computer Engineering &amp; AI</p>
+      <div class="footer-links"><a data-linkedin href="https://www.linkedin.com/in/farhan121/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a data-github href="https://github.com/farhanvisnai" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="admin.html">ADMIN ↗</a></div>
     </div>
-  </section>
+  </footer>
+  <script src="portfolio-data.js"></script>
+  <script>
+    (function () {
+      var content = window.PortfolioStore.get();
+      var focusList = document.getElementById("focus-list");
+      var experienceList = document.getElementById("experience-list");
+      var researchList = document.getElementById("research-list");
 
-  <!-- Experience -->
-  <section id="experience" class="relative z-10 max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/80">
-    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
-      <span class="text-sky-400 font-mono text-lg">01.</span> Research &amp; Engineering Experience
-    </h2>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="glass-card p-6 rounded-xl">
-        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Space &amp; Telemetry Systems</span>
-        <h3 class="text-lg font-bold text-white mt-1">Project Trainee — ISRO</h3>
-        <p class="text-xs text-slate-400 mb-3">Indian Space Research Organisation</p>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Built high-throughput log analytics and automated anomaly detection pipelines using Elasticsearch, Logstash, Kibana (ELK), and machine learning models to identify operational faults in real time.
-        </p>
-      </div>
+      function textElement(tag, className, value) {
+        var element = document.createElement(tag);
+        element.className = className;
+        element.textContent = value || "";
+        return element;
+      }
 
-      <div class="glass-card p-6 rounded-xl">
-        <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Enterprise Healthcare AI</span>
-        <h3 class="text-lg font-bold text-white mt-1">Junior Software Engineer — Optum</h3>
-        <p class="text-xs text-slate-400 mb-3">UnitedHealth Group (UHG)</p>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Engineered resilient backend architectures and intelligent data workflows powering large-scale healthcare analytics and clinical decision pipelines.
-        </p>
-      </div>
-    </div>
-  </section>
+      function safeExternalLink(value) {
+        try {
+          var url = new URL(value);
+          return url.protocol === "https:" ? url.href : "";
+        } catch (error) {
+          return "";
+        }
+      }
 
-  <!-- Publications -->
-  <section id="publications" class="relative z-10 max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/80">
-    <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
-      <span class="text-sky-400 font-mono text-lg">02.</span> Research Publications (6 Papers)
-    </h2>
-    <p class="text-sm text-slate-400 mb-8">4 Published / Accepted &bull; 2 Under Peer Review</p>
-    <div class="space-y-4">
-      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
-          <h3 class="text-base font-semibold text-white mt-2">1. Deep Learning-Based Medical Image Classification &amp; Diagnostic Analysis</h3>
-          <p class="text-xs text-slate-400 mt-1">Computer Vision &bull; Medical Imaging &bull; Transfer Learning</p>
-        </div>
-        <a href="#" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded border border-sky-500/30 text-sky-400 hover:bg-sky-500/10">DOI / PDF &rarr;</a>
-      </div>
+      var nameParts = String(content.name || "").trim().split(/\s+/);
+      document.getElementById("name-first").textContent = nameParts.shift() || "";
+      document.getElementById("name-last").textContent = (nameParts.join(" ") || "") + ".";
+      document.getElementById("brand-name").textContent = content.name;
+      document.getElementById("home-link").setAttribute("aria-label", content.name + ", home");
+      document.getElementById("profile-role").textContent = content.role;
+      document.getElementById("profile-tagline").textContent = content.tagline;
+      document.getElementById("profile-bio").textContent = content.bio;
+      document.getElementById("profile-cgpa").textContent = content.cgpa;
+      document.getElementById("profile-rank").textContent = "#" + content.rank;
+      document.getElementById("profile-education").textContent = content.education + " · CGPA";
+      document.getElementById("profile-paper-total").textContent = String((Number(content.published) || 0) + (Number(content.underReview) || 0)).padStart(2, "0");
+      document.getElementById("profile-experience-total").textContent = String(content.experience.length).padStart(2, "0");
+      document.getElementById("research-total").textContent = String((Number(content.published) || 0) + (Number(content.underReview) || 0)).padStart(2, "0") + " papers";
+      document.getElementById("research-status-summary").textContent = content.published + " published or accepted · " + content.underReview + " under review";
+      document.getElementById("footer-name").textContent = content.name + " · " + content.role;
+      document.title = content.name + " | " + content.role;
+      document.querySelectorAll("[data-github]").forEach(function (link) {
+        var url = safeExternalLink(content.github);
+        if (url) link.href = url;
+      });
+      document.querySelectorAll("[data-linkedin]").forEach(function (link) {
+        var url = safeExternalLink(content.linkedin);
+        if (url) link.href = url;
+      });
+      if (safeExternalLink(content.image)) document.getElementById("hero-image").src = content.image;
 
-      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
-          <h3 class="text-base font-semibold text-white mt-2">2. [Insert Second Published Paper Title]</h3>
-          <p class="text-xs text-slate-400 mt-1">Conference / Journal Name &bull; Year</p>
-        </div>
-        <a href="#" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded border border-sky-500/30 text-sky-400 hover:bg-sky-500/10">DOI / PDF &rarr;</a>
-      </div>
+      content.focus.forEach(function (item, index) {
+        var article = document.createElement("article");
+        article.className = "focus-item";
+        article.appendChild(textElement("span", "focus-number", String(index + 1).padStart(2, "0") + " / FOCUS"));
+        article.appendChild(textElement("h3", "", item.title));
+        article.appendChild(textElement("p", "", item.detail));
+        focusList.appendChild(article);
+      });
 
-      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Published / Accepted</span>
-          <h3 class="text-base font-semibold text-white mt-2">3. [Insert Third Published Paper Title]</h3>
+      content.experience.forEach(function (item) {
+        var article = document.createElement("article");
+        var main = document.createElement("div");
+        article.className = "experience-row";
+        main.className = "experience-main";
+        article.appendChild(textElement("div", "experience-type", item.category));
+        main.appendChild(textElement("h3", "", item.role));
+        main.appendChild(textElement("p", "organization", item.organization));
+        main.appendChild(textElement("p", "detail", item.detail));
+        article.appendChild(main);
+        experienceList.appendChild(article);
+      });
+
+      content.research.forEach(function (item) {
+        var article = document.createElement("article");
+        article.className = "research-entry";
+        article.appendChild(textElement("h3", "research-title", item.title));
+        article.appendChild(textElement("p", "research-meta", item.meta));
+        article.appendChild(textElement("span", "research-status", item.status));
+        var url = safeExternalLink(item.link);
+        if (url) {
+          var link = textElement("a", "research-link", "View publication ↗");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          article.appendChild(link);
+        }
+        researchList.appendChild(article);
+      });
+    })();
+  </script>
+</body>
+</html>
